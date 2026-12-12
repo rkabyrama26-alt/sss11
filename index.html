@@ -105,6 +105,53 @@
     padding: calc(15px + var(--sat)) 15px calc(15px + var(--sab)) 15px;
   }
 
+  .app-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .app-logo {
+    display: block;
+    width: 130px;
+    height: auto;
+    max-height: 26vh;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  @media (min-width: 768px) {
+    .app-logo { width: 160px; }
+    .app-logo-wrap { margin-bottom: 24px; }
+  }
+
+  @media (min-width: 1024px) {
+    .app-logo { width: 190px; }
+  }
+
+  @media (min-width: 1920px) {
+    .app-logo { width: 250px; }
+    .app-logo-wrap { margin-bottom: 36px; }
+  }
+
+  @media (min-width: 3840px) {
+    .app-logo { width: 340px; }
+    .app-logo-wrap { margin-bottom: 48px; }
+  }
+
+  @media (max-height: 650px) {
+    .app-logo { width: 100px; max-height: 20vh; }
+    .app-logo-wrap { margin-bottom: 12px; }
+  }
+
+  @media (max-width: 360px) {
+    .app-logo { width: 110px; }
+  }
+
   .mm-defs {
     position: absolute;
     width: 0;
@@ -1828,51 +1875,8 @@
   .nplayer-bigplay svg * { fill: #fff; }
 
   .nplayer-error {
-    position: absolute;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    background: rgba(0,0,0,.74);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 8;
-    color: #fff;
-    text-align: center;
-    padding: 24px;
-    pointer-events: auto;
+    display: none !important;
   }
-  .nplayer-error.show { display: flex; animation: fade-in .25s ease; }
-  @keyframes fade-in { from{opacity:0} to{opacity:1} }
-  .nplayer-error-icon {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(var(--accent-1-rgb), .14);
-    border: 1px solid rgba(var(--accent-1-rgb), .4);
-    color: var(--accent-1);
-  }
-
-  .nplayer-error-icon svg { width: 30px; height: 30px; }
-  .nplayer-error-text { font-size: 16px; font-weight: 900; }
-  .nplayer-error-sub { font-size: 12px; font-weight: 500; color: #9a9a9a; max-width: 260px; line-height: 1.5; }
-  .nplayer-error-back {
-    margin-top: 6px;
-    padding: 11px 30px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-    border: none;
-    color: #fff;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(var(--accent-1-rgb), .4);
-  }
-
-  .nplayer-error-back:active { transform: scale(0.95); }
 
   .nplayer-menu {
     position: absolute;
@@ -2115,6 +2119,10 @@
       </defs>
     </svg>
 
+    <div class="app-logo-wrap">
+      <img class="app-logo" src="https://i.ibb.co/pBcfbJNp/Picsart-26-12-12-13-31-07-238.webp" alt="شعار التطبيق" loading="eager">
+    </div>
+
     <div class="mm-wrap">
 
       <div class="mm-grid">
@@ -2213,14 +2221,6 @@
         <div class="nplayer-center">
           <div class="nplayer-spinner" id="chSpinner"><div class="ring"></div></div>
           <button class="nplayer-bigplay" id="chBigPlay" aria-label="تشغيل"></button>
-          <div class="nplayer-error" id="chError">
-            <div class="nplayer-error-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            </div>
-            <div class="nplayer-error-text" data-i18n="play_error">تعذّر التشغيل</div>
-            <div class="nplayer-error-sub" data-i18n="play_error_sub">هذه القناة غير متاحة حالياً، جرّب قناة أخرى</div>
-            <button class="nplayer-error-back" onclick="closeChannels()" data-i18n="back">رجوع</button>
-          </div>
         </div>
 
         <div class="nplayer-menu" id="chMenu">
@@ -2364,14 +2364,6 @@
         <div class="nplayer-center">
           <div class="nplayer-spinner" id="vodSpinner"><div class="ring"></div></div>
           <button class="nplayer-bigplay" id="vodBigPlay" aria-label="تشغيل"></button>
-          <div class="nplayer-error" id="vodError">
-            <div class="nplayer-error-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            </div>
-            <div class="nplayer-error-text" data-i18n="play_error">تعذّر التشغيل</div>
-            <div class="nplayer-error-sub" data-i18n="play_error_sub">هذا المحتوى غير متاح حالياً</div>
-            <button class="nplayer-error-back" onclick="closeVodPlayer()" data-i18n="back">رجوع</button>
-          </div>
         </div>
 
         <div class="nplayer-menu" id="vodMenu">
@@ -2417,7 +2409,7 @@
       <button class="back-btn" onclick="closeSettings()" aria-label="رجوع">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
+          <polyline points="119 5 12 5"></polyline>
         </svg>
       </button>
     </div>
@@ -2947,16 +2939,16 @@
   }
 
   const CONFIG = {
-    host: 'http://rqxuk.4-k.vg',
-    username: 'D557935',
-    password: 'JZEJJ4X',
+    host: 'http://305bo.xgek.codes',
+    username: '99483920294',
+    password: '9439488449',
     maxChannels: 700
   };
 
   const VOD_CONFIG = {
-    host: 'http://rqxuk.4-k.vg',
-    username: 'D557935',
-    password: 'JZEJJ4X',
+    host: 'http://305bo.xgek.codes',
+    username: '99483920294',
+    password: '9439488449',
     maxItems: 700
   };
 
@@ -3121,7 +3113,6 @@
     const titleEl = document.getElementById('chPlayerTitle');
     if (titleEl) titleEl.textContent = '—';
     activeStreamId = null;
-    if (window.playerCtl && playerCtl.ch) playerCtl.ch.hideError();
   }
 
   function openSchedule() {
@@ -3443,7 +3434,6 @@
       try { player.pause(); } catch(e){}
       player.removeAttribute('src');
       player.load();
-      if (window.playerCtl && playerCtl.ch) { playerCtl.ch.hideSpinner(); playerCtl.ch.hideError(); }
       playStream(url);
       return;
     }
@@ -3459,8 +3449,8 @@
     chStreamHandle = attachStream(player, url, {
       live: true,
       muted: !!autoplayMuted,
-      onReady: () => { if (window.playerCtl && playerCtl.ch) { playerCtl.ch.hideSpinner(); playerCtl.ch.hideError(); } },
-      onError: () => { if (window.playerCtl && playerCtl.ch) { playerCtl.ch.hideSpinner(); playerCtl.ch.showError(); } }
+      onReady: () => { if (window.playerCtl && playerCtl.ch) { playerCtl.ch.hideSpinner(); } },
+      onError: () => { if (window.playerCtl && playerCtl.ch) { playerCtl.ch.hideSpinner(); } }
     });
   }
 
@@ -3825,8 +3815,8 @@
     vodStreamHandle = attachStream(player, url, {
       live: false,
       muted: false,
-      onReady: () => { if (window.playerCtl && playerCtl.vod) { playerCtl.vod.hideSpinner(); playerCtl.vod.hideError(); } },
-      onError: () => { if (window.playerCtl && playerCtl.vod) { playerCtl.vod.hideSpinner(); playerCtl.vod.showError(); } }
+      onReady: () => { if (window.playerCtl && playerCtl.vod) { playerCtl.vod.hideSpinner(); } },
+      onError: () => { if (window.playerCtl && playerCtl.vod) { playerCtl.vod.hideSpinner(); } }
     });
   }
 
@@ -3840,7 +3830,6 @@
     try { player.pause(); } catch(e){}
     player.removeAttribute('src');
     player.load();
-    if (window.playerCtl && playerCtl.vod) playerCtl.vod.hideError();
   }
 
   function escapeHtml(s) {
@@ -3897,38 +3886,38 @@
           enableWorker: true,
           enableSoftwareAES: true,
           lowLatencyMode: live,
-          backBufferLength: 30,
-          maxBufferLength: 15,
-          maxMaxBufferLength: 30,
-          maxBufferSize: 30 * 1000 * 1000,
-          maxBufferHole: 0.5,
-          highBufferWatchdogPeriod: 2,
-          nudgeOffset: 0.1,
+          backBufferLength: 10,
+          maxBufferLength: 3,
+          maxMaxBufferLength: 5,
+          maxBufferSize: 5 * 1000 * 1000,
+          maxBufferHole: 0.1,
+          highBufferWatchdogPeriod: 1,
+          nudgeOffset: 0.05,
           nudgeMaxRetry: 0,
-          liveSyncDurationCount: 3,
-          liveMaxLatencyDurationCount: 10,
+          liveSyncDurationCount: 2,
+          liveMaxLatencyDurationCount: 5,
           liveDurationInfinity: false,
-          manifestLoadingTimeOut: 15000,
+          manifestLoadingTimeOut: 5000,
           manifestLoadingMaxRetry: 0,
-          levelLoadingTimeOut: 15000,
+          levelLoadingTimeOut: 5000,
           levelLoadingMaxRetry: 0,
-          fragLoadingTimeOut: 20000,
+          fragLoadingTimeOut: 8000,
           fragLoadingMaxRetry: 0,
           startFragPrefetch: true,
           autoStartLoad: true,
           capLevelToPlayerSize: true,
           capLevelOnFPSDrop: true,
-          fpsDroppedMonitoringPeriod: 5000,
-          fpsDroppedMonitoringThreshold: 0.2,
-          abrEwmaDefaultEstimate: 1500000,
-          abrBandWidthFactor: 0.85,
-          abrBandWidthUpFactor: 0.75,
+          fpsDroppedMonitoringPeriod: 3000,
+          fpsDroppedMonitoringThreshold: 0.1,
+          abrEwmaDefaultEstimate: 2000000,
+          abrBandWidthFactor: 0.9,
+          abrBandWidthUpFactor: 0.8,
           abrMaxWithRealBitrate: true,
           startLevel: -1,
-          testBandwidth: true,
+          testBandwidth: false,
           progressive: true,
           xhrSetup: function(xhr, xhrUrl) {
-            xhr.timeout = 20000;
+            xhr.timeout = 8000;
             xhr.withCredentials = false;
           },
           fetchSetup: function(context, initParams) {
@@ -3942,9 +3931,7 @@
         hlsInst.on(Hls.Events.ERROR, (evt, data) => {
           if (destroyed) return;
           if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR && data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR) {
-              fail();
-            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
               hlsInst.recoverMediaError();
             } else {
               fail();
@@ -3966,17 +3953,17 @@
         url: url
       }, {
         enableWorker: true,
-        enableStashBuffer: true,
-        stashInitialSize: 256,
+        enableStashBuffer: false,
+        stashInitialSize: 64,
         liveBufferLatencyChasing: true,
-        liveBufferLatencyMaxLatency: 20,
-        liveBufferLatencyMinRemain: 10,
+        liveBufferLatencyMaxLatency: 5,
+        liveBufferLatencyMinRemain: 3,
         autoCleanupSourceBuffer: true,
-        autoCleanupMaxBackwardDuration: 60,
-        autoCleanupMinBackwardDuration: 30,
+        autoCleanupMaxBackwardDuration: 10,
+        autoCleanupMinBackwardDuration: 5,
         lazyLoad: false,
-        lazyLoadMaxDuration: 3 * 60,
-        lazyLoadRecoverDuration: 30
+        lazyLoadMaxDuration: 60,
+        lazyLoadRecoverDuration: 10
       });
       tsInst.attachMediaElement(video);
       tsInst.load();
@@ -4465,7 +4452,7 @@
 
     setTimeout(() => {
       loadChannels();
-    }, 500);
+    }, 100);
   });
   if (document.readyState !== 'loading') {
     currentLang = detectLanguage();
@@ -4475,7 +4462,7 @@
     setupAllPlayers();
     setTimeout(() => {
       loadChannels();
-    }, 500);
+    }, 100);
   }
 </script>
 
